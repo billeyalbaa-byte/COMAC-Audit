@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COMC Retail Outlet Safety Audit</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:#f5f5f3;color:#1a1a1a;min-height:100vh}
+.app{max-width:680px;margin:0 auto;padding:1rem}
+.hdr{background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:1rem}
+.hdr-top{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.hdr-logo{width:40px;height:40px;background:#0F6E56;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hdr-logo svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hdr h1{font-size:17px;font-weight:700;color:#1a1a1a;line-height:1.2}
+.hdr p{font-size:12px;color:#888}
+.prog-wrap{height:4px;background:#eee;border-radius:2px;margin-top:12px}
+.prog{height:4px;background:#0F6E56;border-radius:2px;transition:width 0.3s}
+.tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:1rem}
+.tab{padding:6px 11px;font-size:12px;border-radius:6px;border:1px solid #ddd;cursor:pointer;background:#fff;color:#666;font-family:Arial,Helvetica,sans-serif}
+.tab:hover{background:#f0f0ee}
+.tab.active{background:#E1F5EE;color:#0F6E56;border-color:#5DCAA5;font-weight:600}
+.tab.done{background:#EAF3DE;color:#3B6D11;border-color:#97C459}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:0.75rem}
+.q-num{font-size:11px;color:#aaa;margin-bottom:4px;letter-spacing:0.5px;text-transform:uppercase}
+.q-text{font-size:15px;font-weight:600;margin-bottom:12px;line-height:1.4;color:#1a1a1a}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{padding:10px 14px;border:1px solid #e0e0e0;border-radius:8px;cursor:pointer;font-size:14px;text-align:left;background:#fff;color:#1a1a1a;font-family:Arial,Helvetica,sans-serif;transition:background 0.1s}
+.opt:hover{background:#f7f7f5}
+.opt.sg{background:#E1F5EE;border-color:#5DCAA5;color:#085041;font-weight:600}
+.opt.sw{background:#FAEEDA;border-color:#EF9F27;color:#633806;font-weight:600}
+.opt.sb{background:#FCEBEB;border-color:#F09595;color:#501313;font-weight:600}
+.nav{display:flex;gap:8px;margin-top:1rem;justify-content:space-between;align-items:center}
+.btn{padding:10px 20px;border-radius:8px;border:1px solid #ccc;cursor:pointer;font-size:14px;background:#fff;color:#1a1a1a;font-family:Arial,Helvetica,sans-serif}
+.btn:hover{background:#f0f0ee}
+.btn.pr{background:#0F6E56;color:#fff;border-color:#0F6E56;font-weight:600}
+.btn.pr:hover{background:#085041}
+.mf{display:flex;flex-direction:column;gap:4px}
+.mf label{font-size:11px;color:#888;text-transform:uppercase;letter-spacing:0.4px;font-weight:600}
+.mf input,.mf select{padding:9px 11px;border:1px solid #ddd;border-radius:8px;font-size:14px;background:#fff;color:#1a1a1a;font-family:Arial,Helvetica,sans-serif;width:100%}
+.mf input:focus,.mf select:focus{outline:none;border-color:#0F6E56}
+.sec-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13px}
+.sec-name{flex:1;color:#555}
+.bar-w{flex:2;height:6px;background:#eee;border-radius:3px;overflow:hidden}
+.bar-f{height:6px;border-radius:3px}
+.finding{padding:9px 13px;border-radius:8px;margin-bottom:6px;font-size:13px;border-left:3px solid}
+.finding strong{display:block;margin-bottom:2px;font-size:13px}
+.finding span{font-size:12px}
+.fb{background:#FFF0F0;border-color:#E24B4A;color:#501313}
+.fw{background:#FFF8ED;border-color:#EF9F27;color:#633806}
+.fg{background:#EAF3DE;border-color:#1D9E75;color:#085041}
+.score-stat{background:#f7f7f5;border-radius:8px;padding:12px;text-align:center}
+.score-stat-num{font-size:26px;font-weight:700}
+.score-stat-lbl{font-size:11px;color:#888;margin-top:2px}
+.divider{border:none;border-top:1px solid #eee;margin:1.25rem 0}
+@media(max-width:480px){
+  .app{padding:0.75rem}
+  .hdr{padding:1rem}
+  .card{padding:1rem}
+  .tab{font-size:11px;padding:5px 9px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="hdr">
+    <div class="hdr-top">
+      <div class="hdr-logo">
+        <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+      </div>
+      <div>
+        <h1>Retail Outlet Safety Audit</h1>
+        <p>Chamber of Oil Marketing Companies — Ghana</p>
+      </div>
+    </div>
+    <p style="font-size:12px;color:#aaa">Greater Accra Mystery Shopping Programme</p>
+    <div class="prog-wrap"><div class="prog" id="prog" style="width:0%"></div></div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div id="main"></div>
+</div>
+
+<script>
+var S=[
+  {id:"meta",label:"Outlet Info",qs:[]},
+  {id:"fc",label:"Forecourt & Pump",qs:[
+    {id:"q5",t:"Warning signs available on forecourt / pump islands?",p:3,type:"bin",pos:"Yes",neg:"No"},
+    {id:"q6",t:"Warning signs being observed?",p:4,type:"multi",opts:[
+      {l:"Yes — signs being observed",s:4,c:"sg"},
+      {l:"Attendant using phone at pump",s:0,c:"sb"},
+      {l:"Driver refueling with ignition on",s:0,c:"sb"},
+      {l:"Customer using phone at pump",s:0,c:"sb"}
+    ]},
+    {id:"q7",t:"Sand bucket available",p:4,type:"bin",pos:"Yes",neg:"No"},
+    {id:"q8",t:"Bollards / collision protection around pump islands?",p:2,type:"multi",opts:[
+      {l:"Yes — fully installed",s:2,c:"sg"},
+      {l:"Some islands have no bollards",s:1,c:"sw"},
+      {l:"Broken bollards on some islands",s:1,c:"sw"},
+      {l:"Bollards on one side only",s:1,c:"sw"}
+    ]},
+    {id:"q9",t:"Emergency stop button on dispenser available?",p:3,type:"bin",pos:"Yes",neg:"No"},
+    {id:"q10",t:"Hoses designed to be retractable?",p:4,type:"bin",pos:"Yes",neg:"No"},
+    {id:"q11",t:"Hoses designed with breakaway coupling?",p:3,type:"bin",pos:"Yes",neg:"No"},
+    {id:"q12",t:"Condition of dispensers",p:2,type:"multi",opts:[
+      {l:"All in good condition",s:2,c:"sg"},{l:"Most in good condition",s:1,c:"sw"},{l:"Poor condition",s:0,c:"sb"}
+    ]},
+    {id:"q13",t:"Condition of nozzles",p:2,type:"multi",opts:[
+      {l:"All in good condition",s:2,c:"sg"},{l:"Most in good condition",s:1,c:"sw"},{l:"Poor condition",s:0,c:"sb"}
+    ]},
+    {id:"q14",t:"Nozzle colour coding correct (Petrol=Red, Diesel=Black)?",p:2,type:"bin",pos:"Yes",neg:"No"},
+    {id:"q15",t:"RON stickers on dispensers?",p:2,type:"bin",pos:"Yes",neg:"No"},
+    {id:"q16",t:"Wedge (metallic/plastic/wooden) at pump island?",p:2,type:"bin",pos:"Yes",neg:"No"},
+    {id:"q17",t:"Canopy over pump island available?",p:2,type:"bin",pos:"Yes",neg:"No"},
+    {id:"q18",t:"9 kg DCP / 9 L Foam fire extinguishers at forecourt?",p:2,type:"bin",pos:"Yes",neg:"No"},
+    {id:"q19",t:"Number of fire extinguishers at forecourt",p:2,type:"multi",opts:[
+      {l:"More than 5",s:2,c:"sg"},{l:"Between 2 and 5",s:1,c:"sw"},{l:"Less than 2",s:0,c:"sb"}
+    ]},
+    {id:"q20",t:"Emergency phone numbers visible to customers?",p:2,type:"multi",opts:[
+      {l:"Yes — clearly visible",s:2,c:"sg"},{l:"Not visible to customers",s:0,c:"sb"}
+    ]},
+    {id:"q21",t:"Attendants in full PPE?",p:3,type:"multi",opts:[
+      {l:"Yes — full PPE compliance",s:3,c:"sg"},
+      {l:"Not wearing safety boots",s:1,c:"sw"},
+      {l:"Not in uniform",s:1,c:"sw"}
+    ]},
+    {id:"q22",t:"Cashless payment (mobile money / card) available?",p:2,type:"bin",pos:"Yes",neg:"No"},
+    {id:"q23",t:"CCTV camera at forecourt?",p:3,type:"bin",pos:"Yes",neg:"No"},
+    {id:"q24",t:"Housekeeping rating (1=very dirty, 5=very clean)",p:4,type:"scale",max:5}
+  ]},
+  {id:"env",label:"Environmental",qs:[
+    {id:"q25",t:"Interceptor available?",p:5,type:"multi",opts:[
+      {l:"Yes — present and covered",s:5,c:"sg"},{l:"Yes but not covered",s:2,c:"sw"},{l:"No interceptor",s:0,c:"sb"}
+    ]},
+    {id:"q26",t:"Drains available on forecourt?",p:3,type:"bin",pos:"Yes",neg:"No"},
+    {id:"q27",t:"Forecourt ground condition",p:2,type:"multi",opts:[
+      {l:"Concrete and flat",s:2,c:"sg"},{l:"Concrete and uneven",s:1,c:"sw"},{l:"Non-concrete",s:0,c:"sb"}
+    ]},
+    {id:"q28",t:"Forecourt free of combustible materials?",p:2,type:"bin",pos:"Yes",neg:"No"},
+    {id:"q29",t:"Vents available at minimum 4 metres height?",p:2,type:"multi",opts:[
+      {l:"Yes — 4m height met",s:2,c:"sg"},{l:"Yes but less than 4 metres",s:1,c:"sw"},{l:"No vents",s:0,c:"sb"}
+    ]},
+    {id:"q30",t:"Vent colour coding correct (Petrol=Red, Diesel=Black)?",p:3,type:"multi",opts:[
+      {l:"Correctly colour coded",s:3,c:"sg"},{l:"Faded",s:1,c:"sw"},{l:"Colour coding not appropriate",s:0,c:"sb"}
+    ]},
+    {id:"q31",t:"Vent cap type installed",p:3,type:"multi",opts:[
+      {l:"Rain gutter and flame arrestor",s:3,c:"sg"},{l:"Rain gutter only",s:2,c:"sw"},{l:"Without rain gutter",s:0,c:"sb"}
+    ]},
+    {id:"q32",t:"Vent pipe distances met (min 4m from dwelling, 10m from fire source)?",p:2,type:"multi",opts:[
+      {l:"Yes — all distances met",s:2,c:"sg"},
+      {l:"Partially — dwelling distance not met",s:1,c:"sw"},
+      {l:"Partially — fire source distance not met",s:1,c:"sw"},
+      {l:"No — distances not met",s:0,c:"sb"}
+    ]},
+    {id:"q33",t:"UST manhole covers appropriately colour-indicated?",p:2,type:"multi",opts:[
+      {l:"Yes — correctly indicated",s:2,c:"sg"},{l:"Paint faded",s:1,c:"sw"},{l:"All same colour (undifferentiated)",s:0,c:"sb"}
+    ]}
+  ]},
+  {id:"lay",label:"Traffic & Layout",qs:[
+    {id:"q34",t:"Adequate discharging platform for BRV manoeuvring?",p:2,type:"bin",pos:"Yes",neg:"No"},
+    {id:"q35",t:"Discharging platform level / flat?",p:2,type:"bin",pos:"Yes",neg:"No"},
+    {id:"q36",t:"Safe distance from voltage lines met?",p:2,type:"multi",opts:[
+      {l:"Yes — all clearances met",s:2,c:"sg"},
+      {l:"Partially — low voltage clearance not met",s:1,c:"sw"},
+      {l:"Partially — medium/high voltage clearance not met",s:1,c:"sw"},
+      {l:"No — clearances not met",s:0,c:"sb"}
+    ]},
+    {id:"q37",t:"Entry/exit signs visible and well positioned?",p:2,type:"multi",opts:[
+      {l:"Yes — all signs clear",s:2,c:"sg"},{l:"Only one sign visible",s:1,c:"sw"},{l:"Signs faded or obstructed",s:1,c:"sw"},{l:"No signs",s:0,c:"sb"}
+    ]},
+    {id:"q38",t:"Adequate parking space?",p:2,type:"bin",pos:"Yes",neg:"No"},
+    {id:"q39",t:"Pricing billboard — functional electronic?",p:2,type:"multi",opts:[
+      {l:"Yes — functional electronic",s:2,c:"sg"},
+      {l:"Electronic but not functional",s:1,c:"sw"},
+      {l:"Functional but not electronic",s:1,c:"sw"},
+      {l:"No billboard",s:0,c:"sb"}
+    ]},
+    {id:"q40",t:"Billboard visible from 50m+ and meets minimum dimensions (3m x 1.2m x 0.2m)?",p:2,type:"multi",opts:[
+      {l:"Yes — fully compliant",s:2,c:"sg"},{l:"Visible but undersized",s:1,c:"sw"},{l:"Sized correctly but poor visibility",s:1,c:"sw"},{l:"Non-compliant",s:0,c:"sb"}
+    ]},
+    {id:"q41",t:"Lube bay alignment mirror installed? (select N/A if no lube bay)",p:2,type:"multi",opts:[
+      {l:"Yes",s:2,c:"sg"},{l:"No",s:0,c:"sb"},{l:"N/A — no lube bay",s:2,c:"sg"}
+    ]},
+    {id:"q42",t:"Pit rails present? (select N/A if no pit)",p:2,type:"multi",opts:[
+      {l:"Yes",s:2,c:"sg"},{l:"No",s:0,c:"sb"},{l:"N/A — no pit",s:2,c:"sg"}
+    ]}
+  ]},
+  {id:"cal",label:"Pump Calibration",qs:[
+    {id:"q43",t:"Pump delivery accuracy",p:5,type:"multi",opts:[
+      {l:"Accurate",s:5,c:"sg"},
+      {l:"Minor negative deviation (slight under-delivery)",s:3,c:"sw"},
+      {l:"Major negative deviation (major under-delivery)",s:0,c:"sb"},
+      {l:"Minor positive deviation (slight over-delivery)",s:4,c:"sw"},
+      {l:"Major positive deviation (major over-delivery)",s:2,c:"sw"}
+    ]}
+  ]}
+];
+
+var meta={outletName:"",outletType:"",location:"",landmark:"",auditor:"",date:new Date().toISOString().split("T")[0]};
+var answers={};
+var curSec=0;
+
+function secScore(sid){
+  var sec=S.find(function(s){return s.id===sid});
+  if(!sec||!sec.qs.length)return{s:0,m:0};
+  var s=0,m=0;
+  sec.qs.forEach(function(q){
+    m+=q.p;
+    var a=answers[q.id];
+    if(a===undefined)return;
+    if(q.type==="bin")s+=a===q.pos?q.p:0;
+    else if(q.type==="scale")s+=Math.round((a/q.max)*q.p);
+    else if(q.type==="multi"){var o=q.opts.find(function(o){return o.l===a});if(o)s+=o.s;}
+  });
+  return{s:s,m:m};
+}
+
+function totalScore(){
+  var s=0,m=0;
+  S.filter(function(x){return x.id!=="meta"}).forEach(function(sec){var r=secScore(sec.id);s+=r.s;m+=r.m;});
+  return{s:s,m:m};
+}
+
+function answered(sid){
+  var sec=S.find(function(s){return s.id===sid});
+  if(!sec)return 0;
+  return sec.qs.filter(function(q){return answers[q.id]!==undefined}).length;
+}
+
+function grade(pct){
+  if(pct>=90)return{l:"Excellent",tc:"#085041",bg:"#E1F5EE"};
+  if(pct>=75)return{l:"Good",tc:"#3B6D11",bg:"#EAF3DE"};
+  if(pct>=60)return{l:"Fair",tc:"#633806",bg:"#FAEEDA"};
+  if(pct>=40)return{l:"Poor",tc:"#A32D2D",bg:"#FCEBEB"};
+  return{l:"Critical",tc:"#501313",bg:"#FCEBEB"};
+}
+
+function renderTabs(){
+  document.getElementById("tabs").innerHTML=S.map(function(s,i){
+    var c="tab";
+    if(i===curSec)c+=" active";
+    else if(s.id==="meta"&&meta.outletName)c+=" done";
+    else if(s.id!=="meta"&&answered(s.id)===s.qs.length&&s.qs.length>0)c+=" done";
+    return'<button class="'+c+'" onclick="go('+i+')">'+s.label+'</button>';
+  }).join("");
+}
+
+function updateProg(){
+  var t=0,d=0;
+  S.filter(function(s){return s.id!=="meta"}).forEach(function(s){t+=s.qs.length;d+=answered(s.id);});
+  document.getElementById("prog").style.width=(t>0?Math.round(d/t*100):0)+"%";
+}
+
+function go(idx){
+  curSec=idx;
+  renderTabs();
+  if(idx===0)renderMeta();
+  else renderSec(idx);
+  updateProg();
+  window.scrollTo(0,0);
+}
+
+function renderMeta(){
+  document.getElementById("main").innerHTML=
+  '<div class="card">'+
+  '<div class="q-text" style="margin-bottom:14px">Outlet identification</div>'+
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'+
+  '<div class="mf"><label>Outlet name (OMC)</label><input value="'+meta.outletName+'" oninput="meta.outletName=this.value" placeholder="e.g. Shell Accra Central"></div>'+
+  '<div class="mf"><label>Outlet type</label><select onchange="meta.outletType=this.value"><option value="">Select...</option><option'+(meta.outletType==="Service Station"?" selected":"")+'>Service Station</option><option'+(meta.outletType==="Filling Station"?" selected":"")+'>Filling Station</option></select></div>'+
+  '<div class="mf"><label>Location</label><input value="'+meta.location+'" oninput="meta.location=this.value" placeholder="Street / area"></div>'+
+  '<div class="mf"><label>Landmark</label><input value="'+meta.landmark+'" oninput="meta.landmark=this.value" placeholder="Near..."></div>'+
+  '<div class="mf"><label>Auditor name</label><input value="'+meta.auditor+'" oninput="meta.auditor=this.value" placeholder="Full name"></div>'+
+  '<div class="mf"><label>Audit date</label><input type="date" value="'+meta.date+'" oninput="meta.date=this.value"></div>'+
+  '</div></div>'+
+  '<div class="nav"><span></span><button class="btn pr" onclick="go(1)">Begin Audit &rarr;</button></div>';
+}
+
+function renderSec(idx){
+  var sec=S[idx];
+  var r=secScore(sec.id);
+  var done=answered(sec.id);
+  var html='<div style="font-size:13px;color:#888;margin-bottom:8px">'+sec.label+' &mdash; '+done+'/'+sec.qs.length+' answered &nbsp;|&nbsp; Score: <strong style="color:#1a1a1a">'+r.s+'/'+r.m+'</strong></div>';
+  sec.qs.forEach(function(q,qi){
+    var a=answers[q.id];
+    html+='<div class="card"><div class="q-num">Q'+(qi+1)+' &middot; '+q.p+' pts</div><div class="q-text">'+q.t+'</div><div class="opts">';
+    if(q.type==="bin"){
+      [q.pos,q.neg].forEach(function(opt){
+        var sel=a===opt;
+        var cls=sel?(opt===q.pos?"opt sg":"opt sb"):"opt";
+        html+='<button class="'+cls+'" onclick="ans(\''+q.id+'\',\''+opt+'\',this,\'bin\',\''+q.pos+'\')">'+opt+'</button>';
+      });
+    } else if(q.type==="multi"){
+      q.opts.forEach(function(opt){
+        var sel=a===opt.l;
+        var esc=opt.l.replace(/'/g,"\\'").replace(/"/g,"&quot;");
+        html+='<button class="'+(sel?"opt "+opt.c:"opt")+'" onclick="ans(\''+q.id+'\',\''+esc+'\',this,\'multi\',\''+opt.c+'\')">'+opt.l+'</button>';
+      });
+    } else if(q.type==="scale"){
+      var v=a||3;
+      if(a===undefined)answers[q.id]=3;
+      html+='<div style="display:flex;align-items:center;gap:12px;margin-top:4px"><input type="range" min="1" max="'+q.max+'" value="'+v+'" step="1" style="flex:1;accent-color:#0F6E56" oninput="answers[\''+q.id+'\']=+this.value;document.getElementById(\'sv_'+q.id+'\').textContent=this.value;updateProg()"><span style="font-size:22px;font-weight:700;min-width:24px;color:#0F6E56" id="sv_'+q.id+'">'+v+'</span></div>';
+    }
+    html+='</div></div>';
+  });
+  var isLast=idx===S.length-1;
+  var tot=totalScore();
+  html+='<div class="nav">'+(idx>0?'<button class="btn" onclick="go('+(idx-1)+')">&#8592; Back</button>':'<span></span>')+'<span style="font-size:13px;color:#888">Total: <strong style="color:#1a1a1a">'+tot.s+'/'+tot.m+'</strong></span>'+(isLast?'<button class="btn pr" onclick="showReport()">Generate Report &rarr;</button>':'<button class="btn pr" onclick="go('+(idx+1)+')">Next &rarr;</button>')+'</div>';
+  document.getElementById("main").innerHTML=html;
+}
+
+function ans(qid,val,el,type,extra){
+  answers[qid]=val;
+  var card=el.closest(".card");
+  card.querySelectorAll(".opt").forEach(function(o){o.className="opt";});
+  if(type==="bin")el.className=val===extra?"opt sg":"opt sb";
+  else el.className="opt "+extra;
+  updateProg();
+}
+
+function showReport(){
+  var tot=totalScore();
+  var pct=Math.round(tot.s/tot.m*100);
+  var g=grade(pct);
+  var dateStr=new Date(meta.date).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+  var findings=[];
+  S.filter(function(x){return x.id!=="meta"}).forEach(function(sec){
+    sec.qs.forEach(function(q){
+      var a=answers[q.id];
+      if(a===undefined)return;
+      var earned=0;
+      if(q.type==="bin")earned=a===q.pos?q.p:0;
+      else if(q.type==="scale")earned=Math.round((a/q.max)*q.p);
+      else if(q.type==="multi"){var o=q.opts.find(function(o){return o.l===a});if(o)earned=o.s;}
+      if(earned===0)findings.push({type:"sb",t:q.t,a:typeof a==="number"?"Score: "+a+"/"+q.max:a});
+      else if(earned<q.p)findings.push({type:"sw",t:q.t,a:typeof a==="number"?"Score: "+a+"/"+q.max:a});
+    });
+  });
+  var bad=findings.filter(function(f){return f.type==="sb"}).length;
+  var warn=findings.filter(function(f){return f.type==="sw"}).length;
+  var secRows="";
+  S.filter(function(x){return x.id!=="meta"}).forEach(function(sec){
+    var r=secScore(sec.id);
+    var sp=r.m>0?Math.round(r.s/r.m*100):0;
+    var bc=sp>=75?"#1D9E75":sp>=50?"#EF9F27":"#E24B4A";
+    secRows+='<div class="sec-row"><span class="sec-name">'+sec.label+'</span><div class="bar-w"><div class="bar-f" style="width:'+sp+'%;background:'+bc+'"></div></div><span style="font-size:13px;font-weight:700;min-width:70px;text-align:right">'+r.s+'/'+r.m+' ('+sp+'%)</span></div>';
+  });
+
+  document.getElementById("main").innerHTML=
+  '<div class="card" style="padding:1.75rem">'+
+  '<div style="text-align:center;border-bottom:1px solid #eee;padding-bottom:1.5rem;margin-bottom:1.5rem">'+
+  '<div style="font-size:10px;letter-spacing:1.5px;color:#aaa;margin-bottom:6px;text-transform:uppercase">Chamber of Oil Marketing Companies — Ghana</div>'+
+  '<div style="font-size:19px;font-weight:700;margin-bottom:3px">Retail Outlet Safety Audit Report</div>'+
+  '<div style="font-size:13px;color:#888">Greater Accra Mystery Shopping Programme</div>'+
+  '</div>'+
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-bottom:1.5rem">'+
+  '<div><div style="font-size:10px;color:#aaa;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:2px">Outlet name</div><div style="font-size:14px;font-weight:700">'+(meta.outletName||"—")+'</div></div>'+
+  '<div><div style="font-size:10px;color:#aaa;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:2px">Outlet type</div><div style="font-size:14px;font-weight:700">'+(meta.outletType||"—")+'</div></div>'+
+  '<div><div style="font-size:10px;color:#aaa;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:2px">Location</div><div style="font-size:14px;font-weight:700">'+(meta.location||"—")+'</div></div>'+
+  '<div><div style="font-size:10px;color:#aaa;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:2px">Landmark</div><div style="font-size:14px;font-weight:700">'+(meta.landmark||"—")+'</div></div>'+
+  '<div><div style="font-size:10px;color:#aaa;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:2px">Auditor</div><div style="font-size:14px;font-weight:700">'+(meta.auditor||"—")+'</div></div>'+
+  '<div><div style="font-size:10px;color:#aaa;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:2px">Audit date</div><div style="font-size:14px;font-weight:700">'+dateStr+'</div></div>'+
+  '</div>'+
+  '<hr class="divider">'+
+  '<div style="text-align:center;padding:1rem 0">'+
+  '<div style="font-size:56px;font-weight:700;line-height:1;color:'+g.tc+'">'+pct+'%</div>'+
+  '<div style="font-size:13px;color:#888;margin-top:5px">'+tot.s+' of '+tot.m+' points</div>'+
+  '<div style="display:inline-block;margin-top:10px;padding:5px 22px;border-radius:20px;font-size:13px;font-weight:700;background:'+g.bg+';color:'+g.tc+'">'+g.l+'</div>'+
+  '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px">'+
+  '<div class="score-stat"><div class="score-stat-num" style="color:#E24B4A">'+bad+'</div><div class="score-stat-lbl">Non-conformances</div></div>'+
+  '<div class="score-stat"><div class="score-stat-num" style="color:#BA7517">'+warn+'</div><div class="score-stat-lbl">Observations</div></div>'+
+  '<div class="score-stat"><div class="score-stat-num" style="color:#0F6E56">'+tot.s+'</div><div class="score-stat-lbl">Points scored</div></div>'+
+  '</div></div>'+
+  '<hr class="divider">'+
+  '<div style="font-size:13px;font-weight:700;margin-bottom:12px">Section breakdown</div>'+
+  secRows+
+  '<hr class="divider">'+
+  '<div style="font-size:13px;font-weight:700;margin-bottom:10px">Non-conformances and observations ('+findings.length+')</div>'+
+  (findings.length===0?
+    '<div class="finding fg"><strong>No non-conformances recorded</strong><span>Full compliance observed across all assessed parameters.</span></div>':
+    findings.map(function(f){return'<div class="finding '+(f.type==="sb"?"fb":"fw")+'"><strong>'+f.t+'</strong><span>'+f.a+'</span></div>';}).join(""))+
+  '<hr class="divider">'+
+  '<div style="font-size:13px;font-weight:700;margin-bottom:6px">Auditor declaration</div>'+
+  '<div style="font-size:13px;color:#555;line-height:1.6;margin-bottom:16px">I certify that this audit was conducted in accordance with the COMC Greater Accra Mystery Shopping Programme guidelines. All observations recorded herein are accurate to the best of my knowledge.</div>'+
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:12px">'+
+  '<div><div style="height:36px"></div><div style="border-top:1px solid #ccc;padding-top:4px;font-size:12px;color:#aaa">'+(meta.auditor||"Auditor name")+'</div></div>'+
+  '<div><div style="height:36px"></div><div style="border-top:1px solid #ccc;padding-top:4px;font-size:12px;color:#aaa">'+dateStr+'</div></div>'+
+  '</div>'+
+  '<div style="display:flex;gap:8px;margin-top:1.5rem">'+
+  '<button class="btn" onclick="go(0)" style="flex:1">&#8592; Back to Audit</button>'+
+  '<button class="btn pr" onclick="doPrint()" style="flex:1">&#128438; Print / Save as PDF</button>'+
+  '</div></div>';
+}
+
+function doPrint(){
+  var tot=totalScore();
+  var pct=Math.round(tot.s/tot.m*100);
+  var g=grade(pct);
+  var dateStr=new Date(meta.date).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+  var findings=[];
+  S.filter(function(x){return x.id!=="meta"}).forEach(function(sec){
+    sec.qs.forEach(function(q){
+      var a=answers[q.id];
+      if(a===undefined)return;
+      var earned=0;
+      if(q.type==="bin")earned=a===q.pos?q.p:0;
+      else if(q.type==="scale")earned=Math.round((a/q.max)*q.p);
+      else if(q.type==="multi"){var o=q.opts.find(function(o){return o.l===a});if(o)earned=o.s;}
+      if(earned===0)findings.push({type:"sb",t:q.t,a:typeof a==="number"?"Score: "+a+"/"+q.max:a});
+      else if(earned<q.p)findings.push({type:"sw",t:q.t,a:typeof a==="number"?"Score: "+a+"/"+q.max:a});
+    });
+  });
+  var bad=findings.filter(function(f){return f.type==="sb"}).length;
+  var warn=findings.filter(function(f){return f.type==="sw"}).length;
+  var secRows="";
+  S.filter(function(x){return x.id!=="meta"}).forEach(function(sec){
+    var r=secScore(sec.id);
+    var sp=r.m>0?Math.round(r.s/r.m*100):0;
+    var bc=sp>=75?"#1D9E75":sp>=50?"#EF9F27":"#E24B4A";
+    secRows+='<tr><td style="padding:6px 0;color:#555;font-size:13px">'+sec.label+'</td><td style="padding:6px 0"><div style="height:6px;background:#eee;border-radius:3px;overflow:hidden;width:180px"><div style="width:'+sp+'%;height:6px;background:'+bc+';border-radius:3px"></div></div></td><td style="padding:6px 0;text-align:right;font-size:13px;font-weight:700">'+r.s+'/'+r.m+' ('+sp+'%)</td></tr>';
+  });
+  var win=window.open("","_blank","width=860,height:750");
+  win.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Audit Report &mdash; '+(meta.outletName||"Outlet")+'</title><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,Helvetica,sans-serif;color:#1a1a1a;padding:36px;max-width:780px;margin:0 auto;font-size:14px}@media print{body{padding:16px}.no-print{display:none!important}}.hdr{text-align:center;border-bottom:1.5px solid #ddd;padding-bottom:18px;margin-bottom:18px}.org{font-size:10px;letter-spacing:1.5px;color:#aaa;text-transform:uppercase;margin-bottom:8px}h1{font-size:20px;font-weight:700;margin-bottom:3px}.sub{font-size:12px;color:#888}.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;margin-bottom:18px}.ml{font-size:10px;color:#aaa;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:2px}.mv{font-size:14px;font-weight:700}.score-block{text-align:center;border:1px solid #eee;border-radius:10px;padding:20px;margin-bottom:18px}.big{font-size:52px;font-weight:700;line-height:1}.pill{display:inline-block;padding:4px 20px;border-radius:20px;font-size:13px;font-weight:700;margin-top:8px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.stat{background:#f7f7f5;border-radius:8px;padding:10px;text-align:center}.sn{font-size:22px;font-weight:700}.sl{font-size:11px;color:#888;margin-top:2px}.sec-title{font-size:13px;font-weight:700;margin:16px 0 8px}.finding{padding:8px 12px;border-radius:6px;margin-bottom:5px;border-left:3px solid}.finding strong{display:block;font-size:13px;margin-bottom:2px}.finding span{font-size:11px}.fb{background:#FFF0F0;border-color:#E24B4A;color:#501313}.fw{background:#FFF8ED;border-color:#EF9F27;color:#633806}.fg{background:#EAF3DE;border-color:#1D9E75;color:#085041}.divider{border:none;border-top:1px solid #eee;margin:14px 0}.decl{font-size:12px;color:#555;line-height:1.6;margin-bottom:14px}.sig-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.sig-line{border-top:1px solid #ccc;padding-top:4px;font-size:11px;color:#aaa;margin-top:30px}.print-btn{background:#0F6E56;color:#fff;border:none;padding:10px 24px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;margin-top:16px;display:block;width:100%;font-family:Arial,Helvetica,sans-serif}</style></head><body>');
+  win.document.write('<div class="hdr"><div class="org">Chamber of Oil Marketing Companies &mdash; Ghana</div><h1>Retail Outlet Safety Audit Report</h1><div class="sub">Greater Accra Mystery Shopping Programme</div></div>');
+  win.document.write('<div class="meta-grid"><div><div class="ml">Outlet name</div><div class="mv">'+(meta.outletName||"&mdash;")+'</div></div><div><div class="ml">Outlet type</div><div class="mv">'+(meta.outletType||"&mdash;")+'</div></div><div><div class="ml">Location</div><div class="mv">'+(meta.location||"&mdash;")+'</div></div><div><div class="ml">Landmark</div><div class="mv">'+(meta.landmark||"&mdash;")+'</div></div><div><div class="ml">Auditor</div><div class="mv">'+(meta.auditor||"&mdash;")+'</div></div><div><div class="ml">Audit date</div><div class="mv">'+dateStr+'</div></div></div>');
+  win.document.write('<div class="score-block"><div class="big" style="color:'+g.tc+'">'+pct+'%</div><div style="font-size:13px;color:#888;margin-top:4px">'+tot.s+' of '+tot.m+' points</div><div class="pill" style="background:'+g.bg+';color:'+g.tc+'">'+g.l+'</div><div class="stats"><div class="stat"><div class="sn" style="color:#E24B4A">'+bad+'</div><div class="sl">Non-conformances</div></div><div class="stat"><div class="sn" style="color:#BA7517">'+warn+'</div><div class="sl">Observations</div></div><div class="stat"><div class="sn" style="color:#0F6E56">'+tot.s+'</div><div class="sl">Points scored</div></div></div></div>');
+  win.document.write('<div class="sec-title">Section breakdown</div><table style="width:100%;border-collapse:collapse">'+secRows+'</table>');
+  win.document.write('<hr class="divider"><div class="sec-title">Non-conformances and observations ('+findings.length+')</div>');
+  if(findings.length===0){win.document.write('<div class="finding fg"><strong>No non-conformances recorded</strong><span>Full compliance observed across all assessed parameters.</span></div>');}
+  else{findings.forEach(function(f){win.document.write('<div class="finding '+(f.type==="sb"?"fb":"fw")+'"><strong>'+f.t+'</strong><span>'+f.a+'</span></div>');});}
+  win.document.write('<hr class="divider"><div class="sec-title">Auditor declaration</div><div class="decl">I certify that this audit was conducted in accordance with the COMC Greater Accra Mystery Shopping Programme guidelines. All observations recorded herein are accurate to the best of my knowledge.</div><div class="sig-grid"><div><div class="sig-line">'+(meta.auditor||"Auditor name")+'</div><div style="font-size:10px;color:#bbb;margin-top:2px">Auditor signature</div></div><div><div class="sig-line">'+dateStr+'</div><div style="font-size:10px;color:#bbb;margin-top:2px">Date</div></div></div>');
+  win.document.write('<div class="no-print" style="margin-top:20px"><button class="print-btn" onclick="window.print()">Print / Save as PDF</button></div>');
+  win.document.write('</body></html>');
+  win.document.close();
+}
+
+go(0);
+</script>
+</body>
+</html>
